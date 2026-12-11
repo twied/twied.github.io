@@ -1,0 +1,75 @@
+/* Styles for code-blocks.js */
+.page__content .cb { overflow: hidden; padding: 0; }
+
+.page__content .cb .cb-bar {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding: .35em .75em;
+  border-bottom: 1px solid rgba(128, 128, 128, .35);
+}
+.cb .cb-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cb .cb-lang { opacity: .6; }
+.page__content .cb .cb-button {
+  margin: 0;
+  padding: .1em .6em;
+  font: inherit;
+  font-size: .9em;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(128, 128, 128, .5);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.page__content .cb .cb-button:hover { background: rgba(128, 128, 128, .25); }
+
+.page__content .cb .cb-body {
+  display: flex;
+  align-items: flex-start;
+  overflow: auto;
+  line-height: 1.5;
+  background-color: inherit;
+}
+.page__content .cb .cb-body.cb-scroll {
+  max-height: calc(var(--cb-lines) * 1.5em + 1.5em);
+}
+
+/* Let .cb-body do all the scrolling */
+.page__content .cb .cb-body div.highlight,
+.page__content .cb .cb-body pre {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  line-height: inherit;
+}
+.page__content .cb .cb-body > div.highlight,
+.page__content .cb .cb-body > pre:not(.cb-gutter) { flex: 1 0 auto; }
+.page__content .cb .cb-body > div.highlight > pre,
+.page__content .cb .cb-body > pre:not(.cb-gutter) { padding: .75em 1em; }
+
+.page__content .cb .cb-body > pre.cb-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: none;
+  padding: .75em;
+  text-align: right;
+  color: #888;
+  background-color: inherit;
+  border-right: 1px solid rgba(128, 128, 128, .35);
+  user-select: none;
+}
+
+/* Avoid two copy buttons if the theme's one is still enabled */
+.page__content .cb .clipboard-copy-button { display: none; }
+
+@media print {
+  .page__content .cb .cb-body.cb-scroll { max-height: none; }
+  .page__content .cb .cb-button { display: none; }
+}

@@ -45,8 +45,6 @@ ports that after OpenWRT is installed, are configured to be part of a bridge. I
 changed that so that each port belongs to a different subnet:
 
 ```
-# /etc/config/network
-
 config interface 'loopback'
 	option device 'lo'
 	option proto 'static'
@@ -72,6 +70,8 @@ config interface 'bad4'
 	option proto 'static'
 	option ipaddr '10.99.4.1/24'
 ```
+{: data-title="/etc/config/network" data-download="network" data-lineno="1" 
+   data-max-lines="10" }
 
 Next comes DHCP configuration. I want the warden to be a "regular device" on my
 home network, i.e. get its IP address on the `lan` port from my router. For the
@@ -80,8 +80,6 @@ DHCP server and give out exactly *one* IP address, so that the IP that the
 isolated device is assigned, becomes predictable:
 
 ```
-# /etc/config/dhcp
-
 # authoritative:        In charge for these IPs.
 # domainneeded:         Prevent sending queries for single-word hostnames like
 #                       "server" to the internet.
@@ -129,6 +127,8 @@ config dhcp 'bad4'
 	option limit '1'
 	option leasetime '24h'
 ```
+{: data-title="/etc/config/dhcp" data-download="dhcp" data-lineno="1" 
+   data-max-lines="10" }
 
 And finally the firewall rules that make the whole thing work together: It is a
 bit weird, as we have to explicitly allow traffic from the quarantined zones
@@ -147,8 +147,6 @@ the warden box, so I can run `ssh warden -p 2022` and reach port 22 on the
 device connected to the second port of my quarantine warden:
 
 ```
-# /etc/config/firewall
-
 # Default = No connection.
 
 config defaults
@@ -370,6 +368,8 @@ config redirect
 	option proto 'tcp'
 	option target 'DNAT'
 ```
+{: data-title="/etc/config/firewall" data-download="firewall" data-lineno="1" 
+   data-max-lines="10" }
 
 A bit verbose, but that's it. Feel free to copy these three files to your
 OpenWRT machine, they should work right out of the box.
