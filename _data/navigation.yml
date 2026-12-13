@@ -1,6 +1,10 @@
 projects:
   - title: Pages
     children:
+      - title: Blog posts
+        url: "/posts/"
+      - title: Blog posts by tag
+        url: "/tags/"
       - title: "Wunderkammer"
         url: "/wunderkammer/"
   - title: Projects
