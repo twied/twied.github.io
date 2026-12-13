@@ -240,3 +240,10 @@ subject, go watch [3 Blue 1 Brown's video series on neural
 networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
 or read the original "[Attention is all you
 need](https://arxiv.org/abs/1706.03762)" paper.
+
+---
+
+This is a part of a larger series of blog entries on the topic:
+
+- [How LLMs work in a nutshell]({% post_url 2026-12-11-llm-nutshell %})
+- [Glossary for LLM dummies]({% post_url 2026-12-11-llm-glossary %})
