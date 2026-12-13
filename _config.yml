@@ -7,6 +7,9 @@ subtitle: Systems software engineering, Linux kernel, virtualization
 name: Tim Wiederhake
 description: Short-form thoughts on systems programming, Linux kernel development, and virtualization.
 
+logo: /favicon.svg
+og_image: /favicon.svg
+
 author:
   name: Tim Wiederhake
   bio: Senior systems software engineer. Linux kernel, virtualization, low-level C/C++.
