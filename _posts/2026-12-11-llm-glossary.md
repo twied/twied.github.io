@@ -397,3 +397,4 @@ This is a part of a larger series of blog entries on the topic:
 - [How LLMs work in a nutshell]({% post_url 2026-12-11-llm-nutshell %})
 - [Glossary for LLM dummies]({% post_url 2026-12-11-llm-glossary %})
 - [Local AI on AMD Strix Halo]({% post_url 2026-12-11-llm-strix-halo %})
+- [My little Harness]({% post_url 2026-12-19-llm-my-little-harness %})
