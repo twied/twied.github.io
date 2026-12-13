@@ -2,10 +2,10 @@ remote_theme: "mmistakes/minimal-mistakes@4.28.0"
 minimal_mistakes_skin: "dark"
 url: "https://twied.github.io"
 
-title: Tim Wiederhake
-subtitle: Systems software engineering, Linux kernel, virtualization
+title: "twied.github.io"
+subtitle: Notes on systems programming, Linux kernel development, virtualization, and AI.
 name: Tim Wiederhake
-description: Short-form thoughts on systems programming, Linux kernel development, and virtualization.
+description: Notes on systems programming, Linux kernel development, virtualization, and AI.
 
 logo: /favicon.svg
 og_image: /favicon.svg
