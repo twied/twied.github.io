@@ -33,6 +33,7 @@ defaults:
       path: ""
       type: posts
     values:
+      comments: true
       layout: single
       author_profile: true
       show_date: true
@@ -61,3 +62,8 @@ excerpt_separator: <!--more-->
 tag_archive:
   type: liquid
   path: /tags/
+
+repository: "twied/twied.github.io"
+
+comments:
+  provider: "custom"

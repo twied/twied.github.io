@@ -1,6 +1,7 @@
 ---
 title: "Wunderkammer"
 layout: single
+comments: true
 permalink: /wunderkammer/
 author_profile: true
 toc: true
