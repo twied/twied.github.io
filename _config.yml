@@ -67,3 +67,6 @@ repository: "twied/twied.github.io"
 
 comments:
   provider: "custom"
+
+analytics:
+  provider: "custom"
