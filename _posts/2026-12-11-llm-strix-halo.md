@@ -92,10 +92,11 @@ $ ssh-copy-id -i ~/.ssh/homelab.pub omnibrain
 
 On OmniBrain itself, I first add the user to the `video` and `render` groups,
 so it may access the GPU. For the changed groups to take effect, we need to log
-out and back in. *Then* I enable account lingering, so I can install a systemd
-user service that gets started automatically when the system boots. Order
-matters: a lingering user session survives logout, and would hang on to the old
-group list. To be perfectly honest, I usually reboot, just to be sure.
+out and back in. Then I enable account lingering, so I can install a systemd
+user service that gets started automatically when the system boots.
+*Technically* order matters here, a lingering user session survives logout and
+would hang on to the old group list. But as we need to reboot in a minute
+anyway, this isn't too important and even the logout / login could be skipped.
 
 ```sh
 user@omnibrain:~$ sudo usermod -aG video,render $USER
@@ -135,13 +136,69 @@ Next, let's install the packages for everything we'll use from the system:
 ```sh
 user@omnibrain:~$ sudo apt install \
     `# system utilities` \
-    openssh-server git ca-certificates \
+    fwupd openssh-server git ca-certificates \
     `# containerization` \
     podman podman-compose fuse-overlayfs aardvark-dns \
     `# vulkan support` \
     mesa-vulkan-drivers vulkan-tools
 ```
 
+As first step, we need to change the GTT ("Graphics Translation Table") pages
+limit. This is essencially "PCI BAR" in reverse: How much system memory is the
+GPU allowed to (dynamically) assign to itself. Out of the box, this was set to
+50%, meaning that the GPU could not allocate more than 64 GB, i.e. not load LLM
+models larger than 64 GB. Raise to 120 GB (leaving 8 GB guaranteed to the OS):
+
+```sh
+# allow gpu to allocate 120 GB (= 31457280 4-KB-pages) of 128 GB system memory
+GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT ttm.pages_limit=31457280"
+```
+{: data-title="/etc/default/grub.d/99-ttm.cfg"
+   data-download="99-ttm.cfg" data-lineno="1"}
+
+Now update GRUB, so the settings take effect on the next boot:
+
+```sh
+$ sudo update-grub
+```
+
+Then I update the firmware, and reboot afterwards. The following boot can
+take ~5 minutes to apply the updates.
+
+```sh
+$ sudo fwupdmgr refresh --force
+$ sudo fwupdmgr get-updates
+$ sudo fwupdmgr update
+$ sudo reboot
+```
+
+I use this reboot to make some changes in the BIOS settings. To enter the
+system setup, hit `F2` during boot. I make the following changes:
+
+- **Secure Boot**: off. No benefit for this server. In fact, Secure Boot would only
+  get in the way should I need to load custom Kernel modules.
+
+- **Advanced → iGPU memory size**: minimum (0.5 GB). It's wasted memory as I
+  don't want a GUI on the server.
+
+- **Security → I/O Interface → WiFi and Bluetooth Device**: Disabled.
+  Unnecessary and wastes energy.
+
+- **Boot → Power on AC attach**: Enabled. I want the server to boot
+  automatically after power loss.
+
+After rebooting, I check that the GTT settings work. The system should report
+120 GB total GTT, and ~14 MB used at idle:
+
+```
+$ cat /sys/class/drm/card*/device/mem_info_gtt_total
+128849018880
+
+$ cat /sys/class/drm/card*/device/mem_info_gtt_used
+14757888
+```
+
+Next, let's check that Vulkan is working correctly.
 On an AMD machine you'd think that you want to use ROCm as backend. And ROCm
 *is* great... if you have a big data center, using big data center GPUs. With
 RDNA 3.5 on your Strix Halo, I had better results with Vulkan instead as of
